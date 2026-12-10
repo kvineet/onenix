@@ -118,6 +118,7 @@ in
     "d /srv/photos 2775 ${globals.username} users -"
     "d /srv/photos/immich 0700 immich immich -"
     "Z /srv/nas 2775 ${globals.username} users -"
+    "Z /srv/public 2775 ${globals.username} users -"
   ];
 
   systemd.services.cloudflare-ddns.unitConfig.ConditionPathExists = cloudflareCredentialsFile;
