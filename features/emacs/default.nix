@@ -30,8 +30,6 @@ in
       (ripgrep.override { withPCRE2 = true; })
       aspell
       aspellDicts.en
-      aspellDicts.en-computers
-      aspellDicts.en-science
       aspellDicts.hi
       aspellDicts.mr
       auctex

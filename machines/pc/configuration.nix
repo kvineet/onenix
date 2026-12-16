@@ -41,11 +41,11 @@
       nssmdns4 = true;
       nssmdns6 = true;
 
-      publish = {
-        enable = true;
-        addresses = true;
-        domain = true;
-        userServices = true;
+      settings.publish = {
+        disable-publishing = false;
+        publish-addresses = true;
+        publish-domain = true;
+        disable-user-service-publishing = false;
       };
     };
     desktopManager.plasma6.enable = true;
