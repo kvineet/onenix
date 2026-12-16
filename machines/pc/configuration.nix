@@ -15,14 +15,6 @@
   #   driversi686Linux.amdvlk
   # ];
 
-  programs.steam = {
-    enable = true;
-    gamescopeSession.enable = true;
-    remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-    localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
-  };
-
   # Set your time zone.
   time.timeZone = "Asia/Kolkata";
 
@@ -111,10 +103,6 @@
     };
   };
 
-  programs.gamescope = {
-    enable = true;
-    capSysNice = true;
-  };
   systemd.user.services.sunshine = {
     serviceConfig = {
       NoNewPrivileges = false;
@@ -166,7 +154,35 @@
 
   programs = {
     firefox.enable = true;
+    gamescope = {
+      enable = true;
+      capSysNice = true;
+    };
     kdeconnect.enable = true;
+    steam = {
+      enable = true;
+      gamescopeSession.enable = true;
+      remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
+      dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
+      localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
+    };
+    appimage = {
+      enable = true;
+      binfmt = true;
+      package = pkgs.appimage-run.override 
+      {
+        extraPkgs = pkgs: 
+        [
+          # note that these are just examples and pytorch (a machine learning framework)
+          # triggers a ~3 GiB download as of 2026-11-08
+          # Most programs will not need these packages.
+          pkgs.icu
+          pkgs.libxcrypt-legacy
+          pkgs.python312
+          pkgs.python312Packages.torch
+        ]; 
+      };
+    };
   };
 
   # Allow unfree packages
