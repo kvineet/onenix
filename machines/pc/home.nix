@@ -31,10 +31,17 @@
     openttd-jgrpp
     pkgs-unstable.oscar
     bottles
-    obsidian
+    (obsidian.overrideAttrs (oldAttrs: {
+      postFixup = (oldAttrs.postFixup or "") + ''
+        wrapProgram $out/bin/obsidian \
+          --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.nodejs ]}
+      '';
+    }))
     google-chrome
     zoom-us
   ];
+
+  xdg.dataFile."obsidian/bin/node".source = "${pkgs.nodejs}/bin/node";
 
   programs.zsh.zsh-abbr.abbreviations = {
     rebuild = "sudo nixos-rebuild --flake ${globals.dirs.dotdir}#pc switch";
