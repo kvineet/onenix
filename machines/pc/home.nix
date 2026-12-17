@@ -31,7 +31,7 @@
     openttd-jgrpp
     pkgs-unstable.oscar
     bottles
-    (obsidian.overrideAttrs (oldAttrs: {
+    (pkgs-unstable.obsidian.overrideAttrs (oldAttrs: {
       postFixup = (oldAttrs.postFixup or "") + ''
         wrapProgram $out/bin/obsidian \
           --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.nodejs ]}
