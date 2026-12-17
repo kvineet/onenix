@@ -139,6 +139,9 @@
 
   services.udev.extraRules = ''
     KERNEL=="uinput", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"
+    # Match physical devices: both expose mouse and keyboard HID interfaces.
+    ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1532", ATTR{idProduct}=="00b9", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
+    ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1b1c", ATTR{idProduct}=="1b49", TEST=="power/wakeup", ATTR{power/wakeup}="enabled"
   '';
 
   # Enable CUPS to print documents.
