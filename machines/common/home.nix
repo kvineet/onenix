@@ -1,9 +1,6 @@
 {
-  inputs,
   lib,
-  config,
   pkgs,
-  globals,
   ...
 }:
 {
@@ -24,7 +21,7 @@
       # Work around a packaging bug in newer VS Code releases where the
       # ripgrep cleanup path is missing during patchPhase.
       (final: prev: {
-        vscode-fhs = prev.vscode-fhs.overrideAttrs (old: {
+        vscode = prev.vscode.overrideAttrs (old: {
           postPatch =
             let
               patched = lib.replaceStrings
@@ -37,6 +34,15 @@
             else
               ""
               + "rm -rf resources/app/node_modules/@vscode/ripgrep/bin/rg || true";
+          # A global WebKit RUNPATH corrupts Copilot's static PIE search tools.
+          appendRunpaths = [ ];
+          preFixup = (old.preFixup or "") + ''
+            addMsalWebkitRunpath() {
+              patchelf --add-rpath "${lib.makeLibraryPath [ prev.webkitgtk_4_1 ]}" \
+                "$out/lib/vscode/resources/app/extensions/microsoft-authentication/dist/libmsalruntime.so"
+            }
+            postFixupHooks+=(addMsalWebkitRunpath)
+          '';
         });
       })
     ];
