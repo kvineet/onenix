@@ -82,6 +82,43 @@
       autoStart = true;
       capSysAdmin = true; # Needed for KMS/screen capture permissions
       openFirewall = true; # Automatically opens UDP/TCP ports 47984-48010
+      settings = {
+        csrf_allowed_origins = "http://kvpc.local,http://192.168.68.100:47989";
+        output_name = "HDMI-A-1";
+      };
+      applications.apps = [
+        {
+          name = "Desktop";
+          image-path = "desktop.png";
+        }
+        {
+          name = "Low Res Desktop";
+          image-path = "desktop.png";
+          prep-cmd = [
+            {
+              do = "${pkgs.xrandr}/bin/xrandr --output HDMI-1 --mode 1920x1080";
+              undo = "${pkgs.xrandr}/bin/xrandr --output HDMI-1 --mode 1920x1200";
+            }
+          ];
+        }
+        {
+          name = "Steam Big Picture";
+          image-path = "steam.png";
+          auto-detach = true;
+          exclude-global-prep-cmd = false;
+          exit-timeout = 5;
+          wait-all = true;
+          detached = [
+            "${pkgs.util-linux}/bin/setsid ${pkgs.steam}/bin/steam steam://open/bigpicture"
+          ];
+          prep-cmd = [
+            {
+              do = "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP";
+              undo = "";
+            }
+          ];
+        }
+      ];
     };
   };
 
@@ -143,8 +180,6 @@
     kdeconnect.enable = true;
     steam = {
       enable = true;
-      gamescopeSession.enable = true;
-      remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
       dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
       localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
     };
