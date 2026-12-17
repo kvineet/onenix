@@ -176,6 +176,10 @@
           # note that these are just examples and pytorch (a machine learning framework)
           # triggers a ~3 GiB download as of 2026-11-08
           # Most programs will not need these packages.
+          pkgs.zenity 
+          pkgs.libpng
+          pkgs.SDL2
+          pkgs.libGL
           pkgs.icu
           pkgs.libxcrypt-legacy
           pkgs.python312
@@ -211,9 +215,6 @@
           dosbox-pure
         ]
       ))
-      linuxPackages.v4l2loopback
-      v4l-utils
-      gopro-tool
       # retroarch-full
       podman-compose
       ums
@@ -229,30 +230,11 @@
     "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.rocmPackages.clr}"
   ];
 
-  #virtualisation.virtualbox.host.enable = true;
-  #users.extraGroups.vboxusers.members = [ "${globals.username}" ];
-  #virtualisation.virtualbox.host.enableExtensionPack = true;
-  #virtualisation.virtualbox.guest.enable = true;
-  #virtualisation.virtualbox.guest.dragAndDrop = true;
-
   virtualisation.podman = {
     enable = true;
     dockerCompat = true; # Creates a symlink from docker to podman
     defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
   };
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
 
   networking = {
     hostName = "kvpc"; # Define your hostname.

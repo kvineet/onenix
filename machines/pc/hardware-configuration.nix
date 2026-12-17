@@ -28,10 +28,8 @@
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [
       "kvm-amd"
-      "v4l2loopback"
     ];
     extraModulePackages = [
-      pkgs.linuxPackages_latest.v4l2loopback
     ];
     supportedFilesystems = [ "nfs" ];
   };
