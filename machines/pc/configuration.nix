@@ -15,24 +15,6 @@
   #   driversi686Linux.amdvlk
   # ];
 
-  # Set your time zone.
-  time.timeZone = "Asia/Kolkata";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_IN";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_IN";
-    LC_IDENTIFICATION = "en_IN";
-    LC_MEASUREMENT = "en_IN";
-    LC_MONETARY = "en_IN";
-    LC_NAME = "en_IN";
-    LC_NUMERIC = "en_IN";
-    LC_PAPER = "en_IN";
-    LC_TELEPHONE = "en_IN";
-    LC_TIME = "en_IN";
-  };
-
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
   services = {
@@ -173,17 +155,6 @@
       {
         extraPkgs = pkgs: 
         [
-          # note that these are just examples and pytorch (a machine learning framework)
-          # triggers a ~3 GiB download as of 2026-11-08
-          # Most programs will not need these packages.
-          pkgs.zenity 
-          pkgs.libpng
-          pkgs.SDL2
-          pkgs.libGL
-          pkgs.icu
-          pkgs.libxcrypt-legacy
-          pkgs.python312
-          pkgs.python312Packages.torch
         ]; 
       };
     };
